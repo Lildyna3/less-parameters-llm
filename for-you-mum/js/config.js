@@ -312,7 +312,6 @@ window.MUM_CONFIG = {
      11. OPTIONAL SETTINGS
      ------------------------------------------------------------------------ */
   settings: {
-    showNavigation: true,    // the floating chapter bar at the bottom of the screen
     showSurpriseButton: true,
     showHiddenMessages: true
   }

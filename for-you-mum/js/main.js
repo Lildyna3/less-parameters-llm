@@ -157,7 +157,7 @@
   /* ---------- dialogs (focus, inert, escape) ---------- */
   var Dialog = (function () {
     var stack = [];
-    var background = [$("#main"), $(".topbar"), $("#tabbar")];
+    var background = [$("#main"), $(".topbar")];
     function setInert(on, keepControls) {
       background.forEach(function (n) { n.inert = on && !(keepControls && n.classList.contains("topbar")); });
     }
@@ -217,11 +217,9 @@
     });
   }
 
-  /* ---------- navigation: progress, tab bar ---------- */
+  /* ---------- navigation: progress line & in-page links ---------- */
   function initNavigation() {
-    var bar = $("#progress-bar"), tabbar = $("#tabbar");
-    var tabs = $$(".tab", tabbar);
-    if (settings.showNavigation === false) tabbar.hidden = true;
+    var bar = $("#progress-bar");
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-goto]");
@@ -233,38 +231,18 @@
       later(650, function () { target.focus({ preventScroll: true }); });
     });
 
-    var lastY = window.scrollY, ticking = false;
+    var ticking = false;
     function onScroll() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        var y = window.scrollY;
         var max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(4) + ")";
-        // Tuck the tab bar away while reading downward; bring it back on any upward scroll.
-        var nearEnd = y > max - 80;
-        if (y > lastY + 6 && y > 300 && !nearEnd && !tabbar.contains(document.activeElement)) tabbar.classList.add("is-tucked");
-        else if (y < lastY - 6 || nearEnd || y < 300) tabbar.classList.remove("is-tucked");
-        lastY = y;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4) + ")";
       });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    tabbar.addEventListener("focusin", function () { tabbar.classList.remove("is-tucked"); });
     onScroll();
-
-    if ("IntersectionObserver" in window) {
-      var visible = new Map();
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { visible.set(en.target.id, en.isIntersecting); });
-        var active = -1;
-        tabs.forEach(function (t, i) { if (visible.get(t.getAttribute("data-goto"))) active = i; });
-        tabs.forEach(function (t, i) { t.setAttribute("aria-current", i === active ? "true" : "false"); });
-        tabbar.classList.toggle("has-active", active >= 0);
-        if (active >= 0) tabbar.style.setProperty("--tab", active);
-      }, { rootMargin: "-40% 0px -55% 0px" });
-      tabs.forEach(function (t) { var s = document.getElementById(t.getAttribute("data-goto")); if (s) io.observe(s); });
-    }
   }
 
   /* ---------- statement ---------- */

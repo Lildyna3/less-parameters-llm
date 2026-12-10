@@ -234,28 +234,6 @@ body.is-locked .topbar > * { pointer-events: none; }
 body.is-open .progress { opacity: 1; }
 .progress__bar { height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--champagne), var(--gold)); }
 
-.tabbar {
-  position: fixed; z-index: 30; left: 50%; bottom: calc(12px + var(--safe-bottom));
-  display: flex; padding: 4px; border-radius: 999px;
-  transform: translate(-50%, calc(100% + 30px + var(--safe-bottom))); opacity: 0;
-  transition: transform .55s var(--spring), opacity .4s var(--ease);
-}
-body.is-open .tabbar { transform: translate(-50%, 0); opacity: 1; transition-delay: .8s, .8s; }
-body.is-open .tabbar.is-tucked { transform: translate(-50%, calc(100% + 30px + var(--safe-bottom))); transition-delay: 0s, 0s; }
-.tabbar__indicator {
-  position: absolute; top: 4px; left: 4px; width: 66px; height: calc(100% - 8px); border-radius: 999px;
-  background: rgba(184, 146, 90, .15); opacity: 0;
-  transform: translateX(calc(var(--tab, 0) * 66px)); transition: transform .45s var(--spring), opacity .3s;
-}
-.tabbar.has-active .tabbar__indicator { opacity: 1; }
-.tab {
-  position: relative; z-index: 1; width: 66px; height: 52px; border-radius: 999px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  color: var(--ink-2); font-size: 10.5px; font-weight: 600; letter-spacing: .005em; transition: color .3s;
-}
-.tab svg { width: 23px; height: 23px; }
-.tab[aria-current="true"] { color: var(--gold-ink); }
-body.modal-open .tabbar, body.finale-mode .tabbar { opacity: 0; pointer-events: none; }
 body.finale-mode .topbar__brand, body.finale-mode #surprise-btn, body.finale-mode .topbar__divider { opacity: 0; pointer-events: none; }
 body.reader-open .topbar { opacity: 0; pointer-events: none; }
 
@@ -475,7 +453,7 @@ body.reader-open .topbar { opacity: 0; pointer-events: none; }
 .final__seal { width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(140deg, #D2B07A, #A98049); box-shadow: 0 12px 26px -12px rgba(169, 128, 73, .8); }
 .final__seal svg { width: 28px; height: 28px; }
 
-.footer { position: relative; z-index: 1; text-align: center; padding: 56px var(--gutter-r) calc(120px + var(--safe-bottom)) var(--gutter); }
+.footer { position: relative; z-index: 1; text-align: center; padding: 56px var(--gutter-r) calc(64px + var(--safe-bottom)) var(--gutter); }
 .footer__sign { font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
 .footer__from { margin-top: 4px; font-size: 15px; color: var(--ink-3); }
 

@@ -36,11 +36,7 @@
     <symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chevron-d" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1.5c.7 5.4 3.6 8.8 9.5 10.5-5.9 1.7-8.8 5.1-9.5 10.5-.7-5.4-3.6-8.8-9.5-10.5C8.4 10.3 11.3 6.9 12 1.5z" fill="currentColor"/></symbol>
-    <!-- tab bar -->
-    <symbol id="t-notes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="6" width="13" height="14.5" rx="2.5"/><path d="M7.5 3.5h10a3 3 0 0 1 3 3v11"/></g></symbol>
-    <symbol id="t-letters" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C9.8 5 6.8 4.5 3.5 5v13.5c3.3-.5 6.3 0 8.5 1.5 2.2-1.5 5.2-2 8.5-1.5V5c-3.3-.5-6.3 0-8.5 1.5z"/><path d="M12 6.5V20"/></g></symbol>
-    <symbol id="t-reasons" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13.5" rx="2.5"/><path d="M7.5 4.5h9" stroke-linecap="round"/><path d="M12 16.6c-1.9-1.3-3.2-2.4-3.2-3.8a1.6 1.6 0 0 1 3.2-.7 1.6 1.6 0 0 1 3.2.7c0 1.4-1.3 2.5-3.2 3.8z" fill="currentColor" stroke="none"/></g></symbol>
-    <symbol id="t-wishes" viewBox="0 0 24 24"><path d="M12 3.8l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.8l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <!-- final letter seal -->
     <symbol id="t-final" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M4 7l8 6.2L20 7"/></g></symbol>
     <!-- note icons -->
     <symbol id="n-hands" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 15.5c-2.5-4.6-10-4.4-10 1.6 0 4.6 5.6 8.6 10 11.4 4.4-2.8 10-6.8 10-11.4 0-6-7.5-6.2-10-1.6z"/><path d="M6 30c4 0 7 1 10 3.5l4 3.5c1.2 1 1.2 2.6 0 3.3-1 .6-2.2.4-3-.3L13.5 37"/><path d="M42 30c-4 0-7 1-10 3.5l-4 3.5c-1.2 1-1.2 2.6 0 3.3 1 .6 2.2.4 3-.3l3.5-3"/></g></symbol>
@@ -105,14 +101,6 @@
   </header>
   <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
 
-  <nav class="tabbar glass" id="tabbar" aria-label="Chapters">
-    <span class="tabbar__indicator" aria-hidden="true"></span>
-    <button type="button" class="tab" data-goto="notes"><svg aria-hidden="true"><use href="#t-notes"/></svg><span>Notes</span></button>
-    <button type="button" class="tab" data-goto="letters"><svg aria-hidden="true"><use href="#t-letters"/></svg><span>Letters</span></button>
-    <button type="button" class="tab" data-goto="reasons"><svg aria-hidden="true"><use href="#t-reasons"/></svg><span>Reasons</span></button>
-    <button type="button" class="tab" data-goto="wishes"><svg aria-hidden="true"><use href="#t-wishes"/></svg><span>Wishes</span></button>
-    <button type="button" class="tab" data-goto="final"><svg aria-hidden="true"><use href="#t-final"/></svg><span>For You</span></button>
-  </nav>
 
   <!-- ===================== MAIN ===================== -->
   <main id="main" class="main" inert>

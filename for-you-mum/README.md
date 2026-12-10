@@ -24,7 +24,7 @@ It's plain HTML, CSS and JavaScript: no frameworks, no build step, no server, no
 **Throughout the site:**
 
 - **Glass controls at the top:** play/pause, mute, and a gift button that shows a random loving message.
-- **A floating chapter bar at the bottom**, like an iPhone tab bar. It slides away while she reads and comes back when she scrolls up. A thin gold progress line runs along the top.
+- **A thin gold progress line** along the top shows how far she has come, without rushing her.
 - **Seven hidden sparkles.** Each one shows a secret message as a notification-style banner.
 - **iPhone details:** safe-area spacing for the notch and home indicator, 44-point tap targets, the system San Francisco and New York fonts, no sideways scrolling, and the page can be added to the Home Screen.
 - **Accessibility:** works fully with a keyboard, keeps focus inside open dialogs, Escape closes, screen-reader labels, strong contrast, and respects *Reduce Motion*. With Reduce Motion on, everything appears without animation.
@@ -74,7 +74,7 @@ fromName: "Your child, always",  // how you sign off, e.g. "Your son, Daniel"
 | `surprises` | Messages behind the gift button |
 | `hiddenMessages` | The seven secret messages |
 | `music` | The music file, its volume, and whether the *Play music* switch starts on or off |
-| `settings` | Turn the chapter bar, gift button or hidden messages on or off |
+| `settings` | Turn the gift button or hidden messages on or off |
 
 The included messages are sincere placeholders that don't claim any specific memory. Replacing a few with real moments will make it far more personal. Keep each comma and quotation mark in place. If the page goes blank after an edit, a comma or quote mark is usually missing.
 
