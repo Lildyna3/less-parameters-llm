@@ -29,15 +29,6 @@ window.MUM_CONFIG = {
   // How you'd like to sign off. e.g. "Your son, Daniel" or "Your daughter, Amara".
   fromName: "Your child, always",
 
-  // Her birthday in YYYY-MM-DD format (the birthday you are celebrating).
-  //  • Before this date → a gentle countdown is shown.
-  //  • On this date     → the site switches to celebration mode.
-  //  • After this date  → a warm celebration message (never a negative count).
-  birthday: "2026-12-18",
-
-  // Optional: her age on this birthday. Leave as null to never mention age.
-  age: null,
-
   /* ---------------------------------------------------------------------------
      2. MUSIC
      ------------------------------------------------------------------------ */
@@ -46,7 +37,10 @@ window.MUM_CONFIG = {
     // To use your own song, drop an .mp3 into assets/audio/ and change this.
     src: "assets/audio/piano.mp3",
     title: "A little piano for you",
-    volume: 0.55            // 0 = silent, 1 = full volume
+    volume: 0.55,           // 0 = silent, 1 = full volume (iPhones ignore this and use the device volume)
+    // The opening screen has a small "Music" switch. Should it start switched on?
+    // Music only ever begins after she taps "Open your little surprise".
+    startOn: true
   },
 
   /* ---------------------------------------------------------------------------
@@ -59,19 +53,22 @@ window.MUM_CONFIG = {
       "Before the world celebrates you today, I want you to know that someone is endlessly grateful that you’re in their world.",
       "That someone is me."
     ],
-    button: "Open your little surprise ♡"
+    button: "Open your little surprise ♡",
+    // A single sentence that lights up word by word as she scrolls.
+    statement: "Of all the people in this world, I’m grateful that I get to call you Mum."
   },
 
   /* ---------------------------------------------------------------------------
-     4. A GARDEN OF LOVE — six flowers, each holding a few messages.
+     4. THINGS I WANT YOU TO KNOW — six cards, each revealing a few messages.
+     icon options: hands, star, quote, compass, home, heart
      ------------------------------------------------------------------------ */
-  garden: {
-    title: "A Garden of Love",
-    intro: "Every flower here is holding something I wanted to tell you. Tap one and let it bloom.",
-    flowers: [
+  notes: {
+    title: "Things I want you to know.",
+    intro: "Six small cards, each holding something I don’t say often enough. Open them in any order.",
+    cards: [
       {
         title: "Thank you for everything",
-        colour: "rose",
+        icon: "hands",
         messages: [
           "Thank you for every early morning and every late night you gave without ever asking for anything back.",
           "Thank you for the meals, the reminders, the hugs and the hundred small things that quietly held my life together.",
@@ -81,7 +78,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Things I admire about you",
-        colour: "gold",
+        icon: "star",
         messages: [
           "The way you keep going, even on the days when it would be easier to stop.",
           "How you can walk into a room and make it feel calmer, warmer and safer.",
@@ -91,7 +88,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Things I don’t say enough",
-        colour: "blush",
+        icon: "quote",
         messages: [
           "I’m proud of you. Truly.",
           "You were right about more things than I ever admitted at the time.",
@@ -101,7 +98,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Lessons you’ve taught me",
-        colour: "lilac",
+        icon: "compass",
         messages: [
           "That kindness costs nothing and is worth everything.",
           "That you can be gentle and strong at the same time.",
@@ -111,7 +108,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Why I’ll always be grateful for you",
-        colour: "peach",
+        icon: "home",
         messages: [
           "Because so much of who I am began with you.",
           "Because you gave me a place to come home to, wherever I am.",
@@ -121,7 +118,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "My favourite things about you",
-        colour: "ivory",
+        icon: "heart",
         messages: [
           "Your laugh — the real one, when something truly catches you.",
           "The way you always seem to know when something is wrong.",
@@ -138,9 +135,11 @@ window.MUM_CONFIG = {
   letters: {
     title: "Letters I Haven’t Said Out Loud",
     intro: "Some things are easier to write than to say. These are for you, whenever you’d like to read them.",
+    // Each letter's cover tint: blush, champagne, ivory, sand, rose
     items: [
       {
         title: "The Woman Behind My Strength",
+        cover: "blush",
         greeting: "Dear Mum,",
         paragraphs: [
           "People sometimes tell me I’m strong. I always smile, because I know exactly where it comes from.",
@@ -152,6 +151,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "My First Home",
+        cover: "champagne",
         greeting: "Dear Mum,",
         paragraphs: [
           "Before I ever had an address, I had you. You were my first home.",
@@ -163,6 +163,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Thank You for Choosing Me",
+        cover: "ivory",
         greeting: "Dear Mum,",
         paragraphs: [
           "Being a mother isn’t something you do once. It’s something you choose every single day — on the easy days, the busy days, and the days when I didn’t make it easy at all.",
@@ -174,6 +175,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "Things I Hope You Never Forget",
+        cover: "sand",
         greeting: "Dear Mum,",
         paragraphs: [
           "I hope you never forget that you are loved — not for what you do, but simply for who you are.",
@@ -185,6 +187,7 @@ window.MUM_CONFIG = {
       },
       {
         title: "If I Could Give You One Thing",
+        cover: "rose",
         greeting: "Dear Mum,",
         paragraphs: [
           "I’ve thought about this more than you might expect. If I could give you just one thing, what would it be?",
@@ -202,7 +205,7 @@ window.MUM_CONFIG = {
      ------------------------------------------------------------------------ */
   reasons: {
     title: "Reasons You’re Special",
-    intro: "I could never fit them all on one page, so here they are, one at a time.",
+    intro: "I could never fit them all on one page, so here they are, one at a time. Swipe, or tap the button.",
     button: "Give me another reason ♡",
     items: [
       "You are kind in a way that never asks for credit.",
@@ -247,7 +250,7 @@ window.MUM_CONFIG = {
      ------------------------------------------------------------------------ */
   wishes: {
     title: "My Wishes for You",
-    intro: "If wishes were gifts, these are the ones I would wrap for you.",
+    intro: "If wishes were gifts, these are the ones I would wrap for you. Tap each one to send it your way.",
     items: [
       { icon: "sun",         title: "Happiness",              text: "I wish you days that feel light, and mornings you look forward to." },
       { icon: "heart-pulse", title: "Good Health",            text: "I wish you strength in your body and comfort in your rest, for many years to come." },
@@ -293,12 +296,12 @@ window.MUM_CONFIG = {
 
   /* ---------------------------------------------------------------------------
      10. HIDDEN MESSAGES — little sparkles hidden around the page.
-     There are 7 hiding places. Each shows one of these.
+     There are 7 hiding places (tiny gold sparkles). Each shows one of these.
      ------------------------------------------------------------------------ */
   hiddenMessages: [
     "You found one! Just like you always find a way to make me smile.",
     "Psst… you’re my favourite person.",
-    "Every flower in this garden was planted thinking of you.",
+    "Every word on this page was written thinking of you.",
     "You’ve always been better at finding things than me. Some things never change.",
     "Thank you for every time you said “I’m fine” so I wouldn’t worry. I noticed.",
     "If I could, I’d give you a day off from worrying — forever.",
@@ -306,22 +309,10 @@ window.MUM_CONFIG = {
   ],
 
   /* ---------------------------------------------------------------------------
-     11. BIRTHDAY COUNTDOWN WORDING
-     ------------------------------------------------------------------------ */
-  countdown: {
-    before: "Until your birthday",
-    today: "Today is your day. Happy Birthday, Mum ♡",
-    todayNote: "It’s your birthday today — let the celebrating begin ♡",
-    after: "Your birthday has come and gone — but you are celebrated every single day."
-  },
-
-  /* ---------------------------------------------------------------------------
-     12. OPTIONAL SETTINGS
+     11. OPTIONAL SETTINGS
      ------------------------------------------------------------------------ */
   settings: {
-    petals: true,            // floating petals in the background
-    particles: true,         // soft golden light particles
-    showProgress: true,      // the small progress indicator
+    showNavigation: true,    // the floating chapter bar at the bottom of the screen
     showSurpriseButton: true,
     showHiddenMessages: true
   }
